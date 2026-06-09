@@ -1,0 +1,26 @@
+{
+  "extraKnownMarketplaces": {
+    "aws-claude-code-plugins": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/aws-solutions-library-samples/guidance-for-claude-code-with-amazon-bedrock.git"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "epcc-workflow@aws-claude-code-plugins": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/governance_guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

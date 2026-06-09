@@ -1,0 +1,39 @@
+{
+  "$comment": "Role-based file ownership for the agent team. Keys MUST match each agent's `name:` (the agent_type the hook receives). The PreToolUse governance hook denies any Write/Edit/MultiEdit/NotebookEdit from a governed agent to a path that does not match one of its `write` globs. The top-level orchestrator session (no agent_type) and any agent not listed here are NOT restricted unless `enforce_for_unlisted_agents` is true.",
+  "fail_closed": false,
+  "enforce_for_unlisted_agents": false,
+  "glob_syntax": "`*` matches within a path segment, `**` matches across segments, `?` matches one non-slash char. Patterns are matched against the project-relative POSIX path.",
+  "roles": {
+    "architect": {
+      "summary": "Owns systemic design, contracts, and planning artifacts. Cannot write production code or tests.",
+      "write": ["docs/**", "contracts/**", "epcc/**", "*.md", "ADR/**", "adr/**"]
+    },
+    "developer": {
+      "summary": "Implements production code only. Read-only on docs/contracts.",
+      "write": ["src/**", "lib/**", "app/**", "cmd/**", "pkg/**", "internal/**"]
+    },
+    "tester": {
+      "summary": "Writes and maintains tests only. Kicks defects back to developer.",
+      "write": ["tests/**", "test/**", "**/__tests__/**", "**/*.test.*", "**/*.spec.*", "spec/**"]
+    },
+    "reviewer": {
+      "summary": "Gatekeeper. Read-only across the entire repo. Reviews against contracts; rejects deviations.",
+      "write": []
+    },
+    "ops": {
+      "summary": "CI/CD, containers, infra, deploy configs only.",
+      "write": [
+        ".github/workflows/**",
+        "Dockerfile",
+        "Dockerfile.*",
+        "docker-compose*.yml",
+        "docker-compose*.yaml",
+        "infra/**",
+        "deploy/**",
+        "ops/**",
+        "*.tf",
+        "Makefile"
+      ]
+    }
+  }
+}
